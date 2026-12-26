@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    "profesor/SOUL.md",
+    "profesor/CONTEXTO.md",
+    "profesor/PREFERENCIAS.md",
+    "profesor/MEMORIA.md",
+    "profesor/IDIOMAS.md"
+  ],
+  "default_agent": "profesor"
+}

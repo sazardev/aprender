@@ -1,0 +1,24 @@
+# Datos personales de Profesor (locales; no se publican)
+profesor/CONTEXTO.md
+profesor/PREFERENCIAS.md
+profesor/MEMORIA.md
+profesor/IDIOMAS.md
+profesor/HISTORIAL.md
+
+# Secretos y variables de entorno
+.env
+.env.*
+.secrets/
+*.key
+*.pem
+
+# Entorno y temporales
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.manim/
+*.tmp
+.DS_Store
+temas/**/video/frames/
+temas/**/video/*.part.*

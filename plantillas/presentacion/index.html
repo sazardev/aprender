@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!-- TÍTULO DE LA PRESENTACIÓN --></title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] },
+  svg: { fontCache: "global" }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --fg: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #8b5cf6;
+    --card: #171a23;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .deck { height: 100%; position: relative; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; padding: 5vh 7vw 8vh; display: none;
+    flex-direction: column; justify-content: center; gap: 1.4rem;
+  }
+  .slide.active { display: flex; }
+  h1 { font-size: clamp(2rem, 4.8vw, 4rem); line-height: 1.1; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.6rem); margin: 0; color: var(--accent); }
+  h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); margin: 0 0 .3rem; }
+  p, li { font-size: clamp(1rem, 1.8vw, 1.5rem); line-height: 1.5; color: var(--fg); }
+  ul { margin: 0; padding-left: 1.3em; }
+  strong { color: #fff; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border-radius: 16px; padding: 1.2rem 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .formula { font-size: clamp(1.2rem, 2.4vw, 2rem); text-align: center; }
+  img, svg { max-width: 100%; max-height: 55vh; object-fit: contain; margin: 0 auto; display: block; }
+  .footer { position: absolute; bottom: 2.2vh; right: 3vw; color: var(--muted);
+    font-size: .85rem; letter-spacing: .04em; }
+  .progress { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--accent);
+    transition: width .2s ease; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <!-- Cambia este título y duplica secciones <section class="slide"> -->
+  <section class="slide active">
+    <p class="muted"><!-- Curso / asignatura --></p>
+    <h1><!-- TÍTULO --></h1>
+    <p class="muted"><!-- Subtítulo o pregunta guía --></p>
+  </section>
+
+  <section class="slide">
+    <h2>Idea central</h2>
+    <div class="card">
+      <p><!-- Una idea por diapositiva. --></p>
+    </div>
+    <p class="formula">$$ <!-- fórmula con MathJax --> $$</p>
+  </section>
+
+  <section class="slide">
+    <h2>Desarrollo</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Punto 1</h3>
+        <p><!-- ... --></p>
+      </div>
+      <div class="card">
+        <h3>Punto 2</h3>
+        <p><!-- ... --></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Ejemplo / resultado</h2>
+    <p><!-- ... --></p>
+    <img src="../../figuras/ejemplo.png" alt="Figura del tema" onerror="this.style.display='none'">
+  </section>
+
+  <section class="slide">
+    <h2>Resumen</h2>
+    <ul>
+      <li><!-- ... --></li>
+      <li><!-- ... --></li>
+      <li><!-- ... --></li>
+    </ul>
+  </section>
+
+</main>
+<div class="footer"><span id="page"></span></div>
+<div class="progress" id="progress"></div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  let index = Math.max(0, slides.findIndex((s) => s.classList.contains("active")));
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("active", k === index));
+    document.getElementById("page").textContent = `${index + 1} / ${slides.length}`;
+    document.getElementById("progress").style.width = `${((index + 1) / slides.length) * 100}%`;
+    if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(index + 1); }
+    if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); show(index - 1); }
+    if (e.key === "Home") show(0);
+    if (e.key === "End") show(slides.length - 1);
+  });
+  show(index);
+</script>
+</body>
+</html>

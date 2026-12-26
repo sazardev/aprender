@@ -1,0 +1,17 @@
+[project]
+name = "aprender"
+version = "0.2.0"
+description = "Laboratorio personal de aprendizaje: matemáticas, ciencias, física y simulación"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "sympy>=1.13",
+    "matplotlib>=3.9",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+video = [
+    "manim>=0.19",
+]
